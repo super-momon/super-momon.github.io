@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
@@ -170,12 +171,17 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/#hero"
-          className="relative inline-flex min-h-11 items-center text-lg font-bold text-[var(--color-foreground)] hover:text-[var(--color-accent)] transition-all duration-300 justify-self-start group z-10"
+          aria-label="Mark Raymond Ayade — home"
+          className="relative z-10 inline-flex min-h-11 items-center justify-self-start rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
-          <span className="relative inline-block">
-            &lt;momon /&gt;
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--color-accent)] group-hover:w-full transition-all duration-300" />
-          </span>
+          <Image
+            src="/logo-icon.svg"
+            alt=""
+            width={542}
+            height={311}
+            priority
+            className="h-8 w-auto md:h-9 dark:[filter:drop-shadow(1px_0_0_white)_drop-shadow(-1px_0_0_white)_drop-shadow(0_1px_0_white)_drop-shadow(0_-1px_0_white)_drop-shadow(0_0_1px_white)]"
+          />
         </Link>
 
         {/* Desktop Navigation */}

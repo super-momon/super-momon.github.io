@@ -82,9 +82,8 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   icons: {
-    icon: "https://github.githubassets.com/favicons/favicon.svg",
-    shortcut: "https://github.githubassets.com/favicons/favicon.svg",
-    apple: "https://github.githubassets.com/favicons/favicon.svg",
+    icon: "/logo-icon.svg",
+    shortcut: "/logo-icon.svg",
   },
 };
 
@@ -195,7 +194,7 @@ export default function RootLayout({
             `,
           }}
         /> */}
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <DesignProvider>
             <MotionConfig reducedMotion="user">
               <Suspense fallback={null}>

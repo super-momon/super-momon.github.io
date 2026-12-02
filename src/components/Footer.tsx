@@ -2,6 +2,7 @@
 
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
 import React, { useRef, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 
@@ -102,11 +103,18 @@ export default function Footer() {
 
             {/* Brand & Socials (Spans 4 cols) */}
             <div className="md:col-span-4 flex flex-col items-start">
-              <Link href="/#hero" className="text-xl font-bold text-foreground hover:text-accent transition-colors group mb-4 inline-block">
-                <span className="relative inline-block">
-                  &lt;momon /&gt;
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300" />
-                </span>
+              <Link
+                href="/#hero"
+                aria-label="Mark Raymond Ayade — home"
+                className="mb-4 inline-flex min-h-11 items-center rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              >
+                <Image
+                  src="/logo-icon.svg"
+                  alt=""
+                  width={542}
+                  height={311}
+                  className="h-9 w-auto md:h-10 dark:[filter:drop-shadow(1px_0_0_white)_drop-shadow(-1px_0_0_white)_drop-shadow(0_1px_0_white)_drop-shadow(0_-1px_0_white)_drop-shadow(0_0_1px_white)]"
+                />
               </Link>
               <p className="text-foreground/80 mb-6 max-w-xs leading-relaxed text-sm">
                 Full Stack Developer specializing in AI-assisted development and scalable web applications.
