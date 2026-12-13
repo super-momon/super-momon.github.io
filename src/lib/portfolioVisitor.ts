@@ -10,11 +10,33 @@ export const PORTFOLIO_VISITOR_ERROR_EVENT = "portfolio-visitor-error";
 
 const SESSION_STORAGE_KEY = "portfolio-visitor-recorded";
 const SESSION_SOURCE_KEY = "portfolio-visitor-source";
+const SESSION_COUNT_KEY = "portfolio-visitor-count";
 
 let recordedDuringThisDocument = false;
 let recordInFlight: Promise<PortfolioVisitorCount> | null = null;
 
 export type PortfolioVisitSource = "floating_cta" | "resume_download";
+
+export function getCachedPortfolioVisitorCount(): number | null {
+  try {
+    const cachedCount = window.sessionStorage.getItem(SESSION_COUNT_KEY);
+    if (cachedCount === null) return null;
+
+    const count = Number(cachedCount);
+    return Number.isSafeInteger(count) && count >= 0 ? count : null;
+  } catch (error) {
+    console.warn("[PortfolioVisitor] Could not read the cached visitor count.", error);
+    return null;
+  }
+}
+
+export function cachePortfolioVisitorCount(count: PortfolioVisitorCount): void {
+  try {
+    window.sessionStorage.setItem(SESSION_COUNT_KEY, String(count.currentCount));
+  } catch (error) {
+    console.warn("[PortfolioVisitor] Could not cache the visitor count.", error);
+  }
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -65,6 +87,45 @@ export async function fetchPortfolioVisitorCount(
     if (signal?.aborted) {
       throw new DOMException("Aborted", "AbortError");
     }
+
+    const fallbackUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    const fallbackKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (fallbackUrl && fallbackKey) {
+      try {
+        const fallbackResponse = await fetch(
+          `${fallbackUrl}/rest/v1/rpc/get_portfolio_visitor_count`,
+          {
+            method: "GET",
+            headers: {
+              apikey: fallbackKey,
+              Authorization: `Bearer ${fallbackKey}`,
+            },
+            signal,
+          },
+        );
+
+        if (!fallbackResponse.ok) {
+          throw new Error(
+            `HTTP ${fallbackResponse.status}: ${fallbackResponse.statusText}`,
+          );
+        }
+
+        const fallbackData = await fallbackResponse.json();
+        const count = parsePortfolioVisitorCount(fallbackData);
+        cachePortfolioVisitorCount(count);
+        return count;
+      } catch (fallbackError) {
+        if (
+          signal?.aborted
+          || (fallbackError instanceof DOMException
+            && fallbackError.name === "AbortError")
+        ) {
+          throw new DOMException("Aborted", "AbortError");
+        }
+      }
+    }
+
     throw new Error(`Unable to load the portfolio visitor count: ${error.message}`);
   }
 
@@ -77,10 +138,48 @@ export async function recordPortfolioVisit(): Promise<PortfolioVisitorCount> {
   );
 
   if (error) {
+    const fallbackUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    const fallbackKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (fallbackUrl && fallbackKey) {
+      try {
+        const fallbackResponse = await fetch(
+          `${fallbackUrl}/rest/v1/rpc/increment_portfolio_visitor_count`,
+          {
+            method: "POST",
+            headers: {
+              apikey: fallbackKey,
+              Authorization: `Bearer ${fallbackKey}`,
+              "Content-Type": "application/json",
+            },
+            body: "{}",
+          },
+        );
+
+        if (!fallbackResponse.ok) {
+          throw new Error(
+            `HTTP ${fallbackResponse.status}: ${fallbackResponse.statusText}`,
+          );
+        }
+
+        const fallbackData = await fallbackResponse.json();
+        const count = parsePortfolioVisitorCount(fallbackData);
+        cachePortfolioVisitorCount(count);
+        return count;
+      } catch (fallbackError) {
+        console.error(
+          "[PortfolioVisitor] Direct increment fallback failed.",
+          fallbackError,
+        );
+      }
+    }
+
     throw new Error(`Unable to record the portfolio visit: ${error.message}`);
   }
 
-  return parsePortfolioVisitorCount(data);
+  const count = parsePortfolioVisitorCount(data);
+  cachePortfolioVisitorCount(count);
+  return count;
 }
 
 export function hasRecordedPortfolioVisit(): boolean {

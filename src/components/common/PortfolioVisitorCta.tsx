@@ -2,7 +2,9 @@
 
 import { trackEvent } from "@/lib/analytics";
 import {
+  cachePortfolioVisitorCount,
   fetchPortfolioVisitorCount,
+  getCachedPortfolioVisitorCount,
   getPortfolioVisitSource,
   hasRecordedPortfolioVisit,
   PORTFOLIO_VISITOR_ERROR_EVENT,
@@ -34,6 +36,7 @@ export default function PortfolioVisitorCta() {
   ));
   const requestInFlightRef = useRef(false);
   const visitRecordedRef = useRef(false);
+  const recordedCountRef = useRef<number | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,7 +59,12 @@ export default function PortfolioVisitorCta() {
         && Number.isSafeInteger(detail.currentCount)
         && detail.currentCount >= 0
       ) {
+        recordedCountRef.current = detail.currentCount;
         setCurrentCount(detail.currentCount);
+        cachePortfolioVisitorCount({
+          currentCount: detail.currentCount,
+          lastVisitorDate: null,
+        });
       }
     };
 
@@ -70,11 +78,31 @@ export default function PortfolioVisitorCta() {
     window.addEventListener(PORTFOLIO_VISITOR_RECORDED_EVENT, handleVisitRecorded);
     window.addEventListener(PORTFOLIO_VISITOR_ERROR_EVENT, handleVisitError);
 
-    fetchPortfolioVisitorCount(controller.signal)
+    const loadVisitorCount = async () => {
+      try {
+        return await fetchPortfolioVisitorCount(controller.signal);
+      } catch (error) {
+        if (
+          controller.signal.aborted
+          || (error instanceof DOMException && error.name === "AbortError")
+        ) {
+          throw error;
+        }
+
+        await new Promise((resolve) => window.setTimeout(resolve, 400));
+        return fetchPortfolioVisitorCount(controller.signal);
+      }
+    };
+
+    loadVisitorCount()
       .then(({ currentCount: count }) => {
-        if (!visitRecordedRef.current) {
+        if (recordedCountRef.current === null) {
           setCurrentCount(count);
           setErrorMessage(null);
+          cachePortfolioVisitorCount({
+            currentCount: count,
+            lastVisitorDate: null,
+          });
         }
       })
       .catch((error: unknown) => {
@@ -83,13 +111,17 @@ export default function PortfolioVisitorCta() {
         }
 
         console.error("[PortfolioVisitorCta] Could not load the visitor count.", error);
-        if (!visitRecordedRef.current) {
-          setErrorMessage(
-            sessionAlreadyRecorded
+        const fallbackCount = getCachedPortfolioVisitorCount();
+        if (fallbackCount !== null) {
+          setCurrentCount(fallbackCount);
+        }
+        setErrorMessage(
+          fallbackCount !== null
+            ? "The latest visitor count could not be refreshed. Showing the last saved count."
+            : sessionAlreadyRecorded
               ? "Visitor count unavailable. Your visit is already recorded for this session."
               : "Visitor count unavailable. You can still try to mark your visit.",
-          );
-        }
+        );
       })
       .finally(() => {
         if (!controller.signal.aborted) {
@@ -152,15 +184,17 @@ export default function PortfolioVisitorCta() {
     showVisitorPrompt ? "portfolio-visitor-prompt" : null,
     showResumeDownloadPrompt ? "portfolio-visitor-resume-prompt" : null,
   ].filter(Boolean).join(" ") || undefined;
-  const statusText = isLoading
-    ? "Loading the portfolio visitor count."
-    : isSaving
-      ? "Recording your portfolio visit."
-      : showResumeDownloadPrompt
-        ? `You've downloaded my resume. I'll count you as a visitor. ${countLabel}.`
-        : hasRecorded
-          ? `Your visit is recorded. ${countLabel}.`
-          : `${countLabel}. Select I was here to record your visit.`;
+  const statusText = errorMessage
+    ? `${errorMessage} ${countLabel}.`
+    : isLoading
+      ? "Loading the portfolio visitor count."
+      : isSaving
+        ? "Recording your portfolio visit."
+        : showResumeDownloadPrompt
+          ? `You've downloaded my resume. I'll count you as a visitor. ${countLabel}.`
+          : hasRecorded
+            ? `Your visit is recorded. ${countLabel}.`
+            : `${countLabel}. Select I was here to record your visit.`;
 
   return (
     <div className="pointer-events-none fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
