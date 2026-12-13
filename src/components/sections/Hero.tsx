@@ -232,15 +232,28 @@ export default function Hero() {
               data-analytics-skip-auto
               onClick={() => void handleResumeDownload()}
               aria-busy={isRecordingVisit}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:text-accent
-                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="design-elevated-control group mt-5 grid min-h-14 w-full max-w-xs grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-accent/35 bg-surface/75 px-2 py-2 text-foreground backdrop-blur-md shadow-xs
+                         transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-surface hover:shadow-[0_8px_24px_rgba(8,202,95,0.12)]
+                         active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              <FontAwesomeIcon
-                icon={isRecordingVisit ? faSpinner : faDownload}
-                className={`text-xs ${isRecordingVisit ? "animate-spin motion-reduce:animate-none" : ""}`}
-                aria-hidden="true"
-              />
-              {isRecordingVisit ? "Recording visit..." : "Download Resume"}
+              <span className="grid size-10 place-items-center rounded-lg bg-accent text-[var(--color-accent-contrast)]">
+                <FontAwesomeIcon
+                  icon={isRecordingVisit ? faSpinner : faDownload}
+                  className={`text-sm ${isRecordingVisit ? "animate-spin motion-reduce:animate-none" : ""}`}
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="min-w-0 text-left">
+                <span className="block text-sm font-semibold">
+                  {isRecordingVisit ? "Recording visit..." : "Download Resume"}
+                </span>
+                <span className="mt-0.5 block text-xs text-muted">
+                  Mark Raymond Ayade
+                </span>
+              </span>
+              <span className="mr-1 rounded-full border border-border/70 px-2 py-1 text-xs font-semibold text-muted">
+                PDF
+              </span>
             </a>
           </m.aside>
         </div>

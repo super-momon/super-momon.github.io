@@ -173,8 +173,8 @@ export default function Contact() {
                         trackEvent("portfolio_contact_method_select", { method: method.id, device: "responsive" });
                       }}
                       className={`relative flex min-h-[56px] w-[11.5rem] shrink-0 snap-start items-center gap-3 rounded-xl border px-3 py-3 transition-all duration-300 cursor-pointer group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:w-full lg:gap-3.5 lg:px-4 lg:text-left ${isActive
-                        ? "border-border/50 bg-background/85 text-accent shadow-xs lg:bg-background/80"
-                        : "border-transparent bg-transparent text-foreground/75 hover:bg-background/20 hover:text-foreground"
+                        ? "border-accent/70 bg-background/85 text-accent shadow-xs hover:border-accent lg:bg-background/80"
+                        : "border-transparent bg-transparent text-foreground/75 hover:border-accent/50 hover:bg-background/20 hover:text-foreground"
                         }`}
                     >
                       {/* Active Indicator on Left */}

@@ -1,56 +1,19 @@
 "use client";
 
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 
-// Magnetic button hook for premium interactions
-function useMagneticEffect(strength = 0.3) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = element.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const deltaX = (e.clientX - centerX) * strength;
-      const deltaY = (e.clientY - centerY) * strength;
-
-      element.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
-    };
-
-    const handleMouseLeave = () => {
-      element.style.transform = "translate(0, 0)";
-    };
-
-    element.addEventListener("mousemove", handleMouseMove);
-    element.addEventListener("mouseleave", handleMouseLeave);
-
-    return () => {
-      element.removeEventListener("mousemove", handleMouseMove);
-      element.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, [strength]);
-
-  return ref;
-}
-
 function SocialLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
-  const linkRef = useMagneticEffect(0.2);
-
   return (
     <a
-      ref={linkRef}
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       aria-label={label}
-      className="design-elevated-control group relative h-11 rounded-xl px-3 flex items-center justify-center gap-2 text-sm font-semibold text-foreground/80 hover:text-[var(--color-accent)] bg-surface/80 dark:bg-surface/40 hover:bg-accent/5 border border-border/85 dark:border-border/50 hover:border-accent/60 transition-all duration-300 will-change-transform focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      className="design-elevated-control group relative h-11 rounded-xl px-3 flex items-center justify-center gap-2 text-sm font-semibold text-foreground/80 hover:text-[var(--color-accent)] bg-surface/80 dark:bg-surface/40 hover:bg-accent/5 border border-border/85 dark:border-border/50 hover:border-accent/60 transition-all duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
       <span className="relative z-10 transition-transform duration-300 group-hover:scale-105">
         {children}
