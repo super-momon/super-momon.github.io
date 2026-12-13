@@ -5,6 +5,17 @@ export interface PortfolioVisitorCount {
   lastVisitorDate: string | null;
 }
 
+export const PORTFOLIO_VISITOR_RECORDED_EVENT = "portfolio-visitor-recorded";
+export const PORTFOLIO_VISITOR_ERROR_EVENT = "portfolio-visitor-error";
+
+const SESSION_STORAGE_KEY = "portfolio-visitor-recorded";
+const SESSION_SOURCE_KEY = "portfolio-visitor-source";
+
+let recordedDuringThisDocument = false;
+let recordInFlight: Promise<PortfolioVisitorCount> | null = null;
+
+export type PortfolioVisitSource = "floating_cta" | "resume_download";
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -70,4 +81,92 @@ export async function recordPortfolioVisit(): Promise<PortfolioVisitorCount> {
   }
 
   return parsePortfolioVisitorCount(data);
+}
+
+export function hasRecordedPortfolioVisit(): boolean {
+  if (recordedDuringThisDocument) return true;
+
+  try {
+    return window.sessionStorage.getItem(SESSION_STORAGE_KEY) === "true";
+  } catch (error) {
+    console.warn("[PortfolioVisitor] Session storage is unavailable.", error);
+    return false;
+  }
+}
+
+export function getPortfolioVisitSource(): PortfolioVisitSource | null {
+  try {
+    const source = window.sessionStorage.getItem(SESSION_SOURCE_KEY);
+    return source === "floating_cta" || source === "resume_download"
+      ? source
+      : null;
+  } catch (error) {
+    console.warn("[PortfolioVisitor] Could not read the session visit source.", error);
+    return null;
+  }
+}
+
+export interface PortfolioVisitRecordResult {
+  count: PortfolioVisitorCount;
+  recorded: boolean;
+}
+
+export async function recordPortfolioVisitOnce(
+  source: PortfolioVisitSource = "floating_cta",
+): Promise<PortfolioVisitRecordResult | null> {
+  if (hasRecordedPortfolioVisit()) return null;
+
+  if (recordInFlight) {
+    const count = await recordInFlight;
+    if (source === "resume_download") {
+      try {
+        window.sessionStorage.setItem(SESSION_SOURCE_KEY, source);
+      } catch (error) {
+        console.warn("[PortfolioVisitor] Could not update the session visit source.", error);
+      }
+
+      window.dispatchEvent(
+        new CustomEvent(PORTFOLIO_VISITOR_RECORDED_EVENT, {
+          detail: { currentCount: count.currentCount, source },
+        }),
+      );
+    }
+    return { count, recorded: false };
+  }
+
+  recordInFlight = recordPortfolioVisit()
+    .then((count) => {
+      recordedDuringThisDocument = true;
+
+      try {
+        window.sessionStorage.setItem(SESSION_STORAGE_KEY, "true");
+        window.sessionStorage.setItem(SESSION_SOURCE_KEY, source);
+      } catch (error) {
+        console.warn("[PortfolioVisitor] Could not persist the session marker.", error);
+      }
+
+      window.dispatchEvent(
+        new CustomEvent(PORTFOLIO_VISITOR_RECORDED_EVENT, {
+          detail: { currentCount: count.currentCount, source },
+        }),
+      );
+
+      return count;
+    })
+    .catch((error: unknown) => {
+      window.dispatchEvent(
+        new CustomEvent(PORTFOLIO_VISITOR_ERROR_EVENT, {
+          detail: {
+            message: "Your visit could not be recorded. Please try again.",
+          },
+        }),
+      );
+      throw error;
+    })
+    .finally(() => {
+      recordInFlight = null;
+    });
+
+  const count = await recordInFlight;
+  return { count, recorded: true };
 }

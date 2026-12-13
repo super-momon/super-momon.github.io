@@ -19,7 +19,7 @@ Designed with premium dark-themed aesthetics, glassmorphism, subtle micro-animat
 - **Skills Matrix**: Categorized tags grouping full-stack languages, libraries, cloud infrastructure, and databases.
 - **Education Section**: Clean layout showcasing degrees and certifications.
 - **Contact Form**: An integrated channel for users to reach out directly.
-- **Floating Visitor CTA**: A session-scoped “I was here” control that displays and atomically increments a real Supabase-backed portfolio visitor count.
+- **Floating Visitor CTA**: A session-scoped “I was here” control that displays and atomically increments a real Supabase-backed portfolio visitor count. Downloading the resume from the hero also records the visit once per browser tab session and shows a resume-specific thank-you message.
 
 ### 2. Interactive Tech Quiz Game
 A feature-rich technical quiz engine designed to test software development and CS knowledge:
