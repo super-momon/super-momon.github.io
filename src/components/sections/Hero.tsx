@@ -2,10 +2,19 @@
 
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { trackEvent } from "@/lib/analytics";
+import {
+  hasRecordedPortfolioVisit,
+  recordPortfolioVisitOnce,
+} from "@/lib/portfolioVisitor";
 import { useEffect, useRef, useState, Suspense } from "react";
 import dynamic from "next/dynamic";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faArrowDown } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowDown,
+  faArrowUpRightFromSquare,
+  faDownload,
+  faSpinner,
+} from "@fortawesome/free-solid-svg-icons";
 
 const HeroCanvas = dynamic(() => import("./HeroCanvas"), {
   ssr: false,
@@ -16,6 +25,7 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [canvasAllowed, setCanvasAllowed] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
+  const [isRecordingVisit, setIsRecordingVisit] = useState(false);
 
   useEffect(() => {
     const canvasMedia = window.matchMedia(
@@ -47,6 +57,27 @@ export default function Hero() {
       ease: [0.25, 0.1, 0.25, 1] as const,
     },
   });
+
+  const handleResumeDownload = async () => {
+    trackEvent("resume_download", { method: "hero_link" });
+
+    if (hasRecordedPortfolioVisit()) return;
+
+    setIsRecordingVisit(true);
+    try {
+      const result = await recordPortfolioVisitOnce("resume_download");
+      if (result?.recorded) {
+        trackEvent("portfolio_visit_recorded", {
+          visitor_count: result.count.currentCount,
+          source: "resume_download",
+        });
+      }
+    } catch (error) {
+      console.error("[Hero] Could not record the resume download visit.", error);
+    } finally {
+      setIsRecordingVisit(false);
+    }
+  };
 
   return (
     <LazyMotion features={domAnimation}>
@@ -164,9 +195,23 @@ export default function Hero() {
                 <p className="mt-1.5 font-semibold text-foreground">
                   Full Stack Developer · Mid-Level
                 </p>
-                <p className="mt-0.5 text-sm text-muted">
-                  Talleco.com Inc. | JobTarget PH
-                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                  <span>Talleco.com Inc. | JobTarget PH</span>
+                  <a
+                    href="https://www.jobtarget.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit JobTarget website"
+                    title="Visit JobTarget"
+                    className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/50 bg-accent/10 text-accent transition-[background-color,border-color,color,transform] duration-300 hover:border-accent hover:bg-accent/15 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:-inset-2 after:content-['']"
+                  >
+                    <FontAwesomeIcon
+                      icon={faArrowUpRightFromSquare}
+                      className="text-xs"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </li>
               <li className="py-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
@@ -185,12 +230,30 @@ export default function Hero() {
               href="/resume.pdf"
               download="Mark_Raymond_Ayade_Resume.pdf"
               data-analytics-skip-auto
-              onClick={() => trackEvent("resume_download", { method: "hero_link" })}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:text-accent
-                         focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              onClick={() => void handleResumeDownload()}
+              aria-busy={isRecordingVisit}
+              className="design-elevated-control group mt-5 grid min-h-14 w-full max-w-xs grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-accent/35 bg-surface/75 px-2 py-2 text-foreground backdrop-blur-md shadow-xs
+                         transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-surface hover:shadow-[0_8px_24px_rgba(8,202,95,0.12)]
+                         active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              <FontAwesomeIcon icon={faDownload} className="text-xs" />
-              Download Resume
+              <span className="grid size-10 place-items-center rounded-lg bg-accent text-[var(--color-accent-contrast)]">
+                <FontAwesomeIcon
+                  icon={isRecordingVisit ? faSpinner : faDownload}
+                  className={`text-sm ${isRecordingVisit ? "animate-spin motion-reduce:animate-none" : ""}`}
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="min-w-0 text-left">
+                <span className="block text-sm font-semibold">
+                  {isRecordingVisit ? "Recording visit..." : "Download Resume"}
+                </span>
+                <span className="mt-0.5 block text-xs text-muted">
+                  Mark Raymond Ayade
+                </span>
+              </span>
+              <span className="mr-1 rounded-full border border-border/70 px-2 py-1 text-xs font-semibold text-muted">
+                PDF
+              </span>
             </a>
           </m.aside>
         </div>

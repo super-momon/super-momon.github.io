@@ -30,7 +30,7 @@ function InfoCard({ icon, label, value }: InfoCardProps) {
   return (
     <motion.div
       whileHover={{ y: -2, transition: { type: "spring", stiffness: 300, damping: 22 } }}
-      className="design-surface group flex items-center gap-4 p-3 md:p-4 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-xs shadow-black/5 dark:shadow-black/20 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-border/100 transition-all duration-300"
+      className="design-surface group flex items-center gap-4 p-3 md:p-4 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-xs shadow-black/5 dark:shadow-black/20 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-accent/50 transition-all duration-300"
     >
       <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-xl bg-background/50 shadow-xs border border-border/50 shrink-0 group-hover:bg-background/80 transition-colors duration-300">
         <FontAwesomeIcon icon={icon} className="text-foreground/80 text-lg md:text-xl group-hover:text-foreground transition-colors duration-300" />
@@ -57,7 +57,7 @@ function ExpertiseCard({ icon, title, description, index }: ExpertiseCardProps) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="design-surface group relative p-5 md:p-7 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-xs shadow-black/5 dark:shadow-black/20 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-border/100 transition-all duration-300 flex flex-col h-full"
+      className="design-surface group relative p-5 md:p-7 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-xs shadow-black/5 dark:shadow-black/20 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-accent/50 transition-all duration-300 flex flex-col h-full"
     >
       <div className="relative z-10 flex-1">
         <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-xl bg-background/50 shadow-xs border border-border/50 mb-6 group-hover:bg-background/80 group-hover:scale-105 transition-all duration-300">
@@ -204,8 +204,8 @@ export default function About() {
                         trackEvent("portfolio_about_tab_change", { tab: tab.id, device: "responsive" });
                       }}
                       className={`relative flex min-h-[56px] w-[11rem] shrink-0 snap-start items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all duration-300 cursor-pointer group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:w-full lg:gap-3.5 lg:px-4 ${isActive
-                        ? "border-border/50 bg-background/85 text-foreground shadow-xs lg:bg-background/80 lg:font-bold"
-                        : "border-transparent bg-transparent text-foreground/75 hover:bg-background/20 hover:text-foreground"
+                        ? "border-accent/70 bg-background/85 text-foreground shadow-xs hover:border-accent lg:bg-background/80 lg:font-bold"
+                        : "border-transparent bg-transparent text-foreground/75 hover:border-accent/50 hover:bg-background/20 hover:text-foreground"
                         }`}
                     >
                       {/* Active Indicator on Left */}
@@ -367,7 +367,7 @@ export default function About() {
                             href="/workplace-insights.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="design-surface relative flex flex-col sm:flex-row items-center gap-5 p-5 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-md shadow-black/5 dark:shadow-black/25 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-border/100 transition-all duration-300 overflow-hidden cursor-pointer"
+                            className="design-surface relative flex flex-col sm:flex-row items-center gap-5 p-5 rounded-2xl bg-surface/95 dark:bg-surface/40 backdrop-blur-xl border border-border/80 dark:border-border/50 shadow-md shadow-black/5 dark:shadow-black/25 hover:bg-surface/100 dark:hover:bg-surface/50 hover:border-accent/50 transition-all duration-300 overflow-hidden cursor-pointer"
                           >
                             <div className="absolute inset-0 bg-linear-to-r from-transparent via-foreground/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
 

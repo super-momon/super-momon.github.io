@@ -76,3 +76,13 @@ html.dark:not([data-design]) .design-navbar {
     inset 0 1px 0 rgba(241, 245, 249, 0.1),
     0 24px 50px -24px rgba(0, 0, 0, 0.72);
 }
+
+html[data-design="classic"] [role="tab"][aria-selected="true"],
+html:not([data-design]) [role="tab"][aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+html[data-design="classic"] [role="tab"][aria-selected="false"]:hover,
+html:not([data-design]) [role="tab"][aria-selected="false"]:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
