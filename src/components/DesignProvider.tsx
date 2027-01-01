@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   DEFAULT_DESIGN,
   DESIGN_URL_PARAM,
@@ -45,7 +45,6 @@ function resolveDesign(pathname: string): DesignId {
 
 export function DesignProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [design, setDesignState] = useState<DesignId>(DEFAULT_DESIGN);
   const [isMounted, setIsMounted] = useState(false);
   const gameRoute = isGameRoute(pathname);
@@ -85,10 +84,16 @@ export function DesignProvider({ children }: { children: ReactNode }) {
       writeDesignPreference(nextDesign);
 
       const url = new URL(window.location.href);
-      url.searchParams.set(DESIGN_URL_PARAM, nextDesign);
-      router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
+      if (url.searchParams.has(DESIGN_URL_PARAM)) {
+        url.searchParams.delete(DESIGN_URL_PARAM);
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${url.pathname}${url.search}${url.hash}`,
+        );
+      }
     },
-    [applyDesign, gameRoute, router],
+    [applyDesign, gameRoute],
   );
 
   const toggleDesign = useCallback(() => {

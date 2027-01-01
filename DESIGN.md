@@ -293,7 +293,7 @@ For non-game routes, precedence is:
 2. A valid `design-preference` local-storage value.
 3. `DEFAULT_DESIGN` (`liquid-glass`).
 
-Selecting a design updates the DOM attribute, local storage, and URL. `/games` and `/games/*` override all of the above with `classic`. Any future route exclusion must update both the centralized route check and the pre-hydration initializer.
+Selecting a design updates the DOM attribute and local storage. To keep navigation stable, the selector does not add URL state; if the current URL supplied a design override, selection removes only that parameter with a synchronous history replacement while preserving the pathname, hash, other query parameters, and history state. `/games` and `/games/*` override all of the above with `classic`. Any future route exclusion must update both the centralized route check and the pre-hydration initializer.
 
 Each registered design must define complete light and dark variables and the shared `design-surface`, `design-elevated-control`, `design-navbar`, `design-dialog`, and `design-ambient` contracts. Tailwind owns layout and composition; design CSS owns design meaning.
 

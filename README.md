@@ -98,7 +98,7 @@ supabase/
 
 Design switching is owned by `src/lib/designSystem.ts` and `src/components/DesignProvider.tsx`. The registry defines supported IDs and metadata; dedicated CSS lives in `src/styles/designs/`; and `src/app/globals.css` imports those files. The provider applies the active ID to `html[data-design="<id>"]`, while components consume the shared `design-surface`, `design-elevated-control`, `design-navbar`, `design-dialog`, and `design-ambient` contracts plus semantic color variables.
 
-Tailwind owns layout and reusable utility composition. Design CSS owns palettes, solid/glass surfaces, elevation, and `html[data-design]` overrides. Design and light/dark theme states are independent. For non-game routes, a valid `?design=<id>` parameter takes precedence over the `design-preference` local-storage value, then the default. `/games` and `/games/*` are excluded and always use Classic.
+Tailwind owns layout and reusable utility composition. Design CSS owns palettes, solid/glass surfaces, elevation, and `html[data-design]` overrides. Design and light/dark theme states are independent. For non-game routes, a valid `?design=<id>` parameter takes precedence over the `design-preference` local-storage value, then the default. Changing the design saves the preference and removes an existing design-only URL override without navigating or changing the route; `/games` and `/games/*` are excluded and always use Classic.
 
 To add a design:
 1. Add its ID, metadata, and allowlist entry in `src/lib/designSystem.ts`.
