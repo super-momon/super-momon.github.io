@@ -1,0 +1,18 @@
+@media (max-width: 767px) {
+  .portfolio-page .portfolio-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
+  .portfolio-page .design-surface,
+  .portfolio-page .design-elevated-control,
+  .portfolio-page [role="tab"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .portfolio-page .bg-noise {
+    display: none;
+  }
+
+}

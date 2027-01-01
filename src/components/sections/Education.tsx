@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, AnimatePresence, useInView, useScroll, useTransform } from "motion/react";
+import { motion, AnimatePresence, useInView } from "motion/react";
 import { useCallback, useState, useRef, useEffect } from "react";
 import type { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { useSkipParallax } from "@/hooks/useSkipParallax";
 import { trackEvent } from "@/lib/analytics";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -16,6 +15,7 @@ import {
 import { faAws, faLinkedin, faFreeCodeCamp } from "@fortawesome/free-brands-svg-icons";
 
 import SectionHeader from "@/components/common/SectionHeader";
+import SectionParallax from "@/components/common/SectionParallax";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 
 interface CertificationUrl {
@@ -190,15 +190,6 @@ export default function Education() {
   );
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
-  const skipParallax = useSkipParallax();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   // Prevent background scroll while education details are open.
   useEffect(() => {
@@ -217,16 +208,20 @@ export default function Education() {
     <section
       id="education"
       ref={sectionRef}
-      className="relative py-28 px-6 bg-background overflow-hidden"
+      className="portfolio-section relative py-28 px-6 bg-background overflow-hidden"
     >
-      {/* Ambient orbs */}
-      <motion.div
-        style={skipParallax ? undefined : { y: orb1Y }}
-        className="absolute top-1/4 right-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
-      />
-      <motion.div
-        style={skipParallax ? undefined : { y: orb2Y }}
-        className="absolute bottom-1/4 left-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
+      <SectionParallax
+        targetRef={sectionRef}
+        first={{
+          className:
+            "absolute top-1/4 right-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, -60],
+        }}
+        second={{
+          className:
+            "absolute bottom-1/4 left-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, 60],
+        }}
       />
 
       {/* Grain texture */}

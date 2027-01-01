@@ -1,6 +1,12 @@
 "use client";
 
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import {
+  LazyMotion,
+  domAnimation,
+  m,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { trackEvent } from "@/lib/analytics";
 import {
   hasRecordedPortfolioVisit,
@@ -22,6 +28,7 @@ const HeroCanvas = dynamic(() => import("./HeroCanvas"), {
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const heroInView = useInView(heroRef, { amount: 0.1 });
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [canvasAllowed, setCanvasAllowed] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -172,8 +179,8 @@ export default function Hero() {
               <m.span
                 className="h-1.5 w-1.5 rounded-full bg-accent"
                 animate={
-                  shouldReduceMotion
-                    ? {}
+                  shouldReduceMotion || !heroInView
+                    ? { scale: 1, opacity: 1 }
                     : { scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }
                 }
                 transition={{
@@ -187,15 +194,15 @@ export default function Hero() {
               </span>
             </div>
 
-            <ul className="my-7 divide-y divide-border/60 border-y border-border/60">
-              <li className="py-4">
+            <ul className="my-6 grid grid-cols-2 divide-x divide-border/60 border-y border-border/60 lg:my-7 lg:block lg:divide-x-0 lg:divide-y">
+              <li className="min-w-0 py-4 pr-4 lg:pr-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   Current Role
                 </p>
-                <p className="mt-1.5 font-semibold text-foreground">
+                <p className="mt-1.5 text-sm font-semibold text-foreground lg:text-base">
                   Full Stack Developer · Mid-Level
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                <div className="relative mt-1.5 pr-9 text-xs leading-relaxed text-muted lg:flex lg:flex-wrap lg:items-center lg:gap-2 lg:pr-0 lg:text-sm lg:leading-normal">
                   <span>Talleco.com Inc. | JobTarget PH</span>
                   <a
                     href="https://www.jobtarget.com/"
@@ -203,7 +210,7 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     aria-label="Visit JobTarget website"
                     title="Visit JobTarget"
-                    className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/50 bg-accent/10 text-accent transition-[background-color,border-color,color,transform] duration-300 hover:border-accent hover:bg-accent/15 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:-inset-2 after:content-['']"
+                    className="absolute right-0 top-1/2 inline-flex size-8 shrink-0 -translate-y-1/2 items-center justify-center rounded-full border border-accent/50 bg-accent/10 text-accent transition-[background-color,border-color,color,transform] duration-300 hover:border-accent hover:bg-accent/15 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 after:absolute after:-inset-2 after:content-[''] lg:relative lg:right-auto lg:top-auto lg:translate-y-0"
                   >
                     <FontAwesomeIcon
                       icon={faArrowUpRightFromSquare}
@@ -213,14 +220,14 @@ export default function Hero() {
                   </a>
                 </div>
               </li>
-              <li className="py-4">
+              <li className="min-w-0 py-4 pl-4 lg:pl-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   Recent Delivery
                 </p>
-                <p className="mt-1.5 font-semibold text-foreground">
+                <p className="mt-1.5 text-sm font-semibold text-foreground lg:text-base">
                   AWS event-driven systems
                 </p>
-                <p className="mt-0.5 text-sm text-muted">
+                <p className="mt-0.5 text-xs leading-relaxed text-muted lg:text-sm lg:leading-normal">
                   .NET, React, Lambda, SQS, SNS &amp; S3
                 </p>
               </li>
@@ -272,10 +279,14 @@ export default function Hero() {
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-accent">
               Scroll
             </span>
-            <div className="w-5 h-8 rounded-full border-2 border-border/80 group-hover:border-accent/60 transition-colors flex justify-center p-1 bg-surface/30 backdrop-blur-xs shadow-xs">
+            <div className="w-5 h-8 rounded-full border-2 border-border/80 group-hover:border-accent/60 transition-colors flex justify-center p-1 bg-surface/80 shadow-xs">
               <m.div
                 className="w-1 h-2 rounded-full bg-accent"
-                animate={shouldReduceMotion ? {} : { y: [0, 10, 0], opacity: [1, 0.3, 1] }}
+                animate={
+                  shouldReduceMotion || !heroInView
+                    ? { y: 0, opacity: 1 }
+                    : { y: [0, 10, 0], opacity: [1, 0.3, 1] }
+                }
                 transition={{
                   duration: 1.8,
                   repeat: Infinity,

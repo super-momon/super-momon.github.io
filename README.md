@@ -13,6 +13,7 @@ The site has two main components:
 ### 1. Modern Developer Portfolio
 Designed with premium dark-themed aesthetics, glassmorphism, subtle micro-animations, and fluid responsive layouts:
 - **Hero & Landing**: Impressive background typography, character-by-character animations, and a real-time availability indicator.
+- **Welcome Transition**: A theme-aware brand loader shown on every portfolio visit and refresh, using the existing mark, owner name, truthful status, and reduced-motion-safe exit.
 - **Interactive About Me**: Grayscale-to-color visual transitions, brief stats (years of experience, technology index), and expertise highlights.
 - **Experience Timeline**: A tabbed interactive timeline of professional history at **Talleco.com Inc. / JobTarget PH**, detailing progression from Junior to Mid-level and Full Stack Software Developer.
 - **Interactive Projects Showcase**: Custom cards with interactive mouse-spotlight effects spotlighting key full-stack client-facing/internal projects and their technical tag clouds.
@@ -97,7 +98,7 @@ supabase/
 
 Design switching is owned by `src/lib/designSystem.ts` and `src/components/DesignProvider.tsx`. The registry defines supported IDs and metadata; dedicated CSS lives in `src/styles/designs/`; and `src/app/globals.css` imports those files. The provider applies the active ID to `html[data-design="<id>"]`, while components consume the shared `design-surface`, `design-elevated-control`, `design-navbar`, `design-dialog`, and `design-ambient` contracts plus semantic color variables.
 
-Tailwind owns layout and reusable utility composition. Design CSS owns palettes, solid/glass surfaces, elevation, and `html[data-design]` overrides. Design and light/dark theme states are independent. For non-game routes, a valid `?design=<id>` parameter takes precedence over the `design-preference` local-storage value, then the default. `/games` and `/games/*` are excluded and always use Classic.
+Tailwind owns layout and reusable utility composition. Design CSS owns palettes, solid/glass surfaces, elevation, and `html[data-design]` overrides. Design and light/dark theme states are independent. For non-game routes, a valid `?design=<id>` parameter takes precedence over the `design-preference` local-storage value, then the default. Changing the design saves the preference and removes an existing design-only URL override without navigating or changing the route; `/games` and `/games/*` are excluded and always use Classic.
 
 To add a design:
 1. Add its ID, metadata, and allowlist entry in `src/lib/designSystem.ts`.
@@ -105,7 +106,7 @@ To add a design:
 3. Import the CSS file from `src/app/globals.css`.
 4. Use semantic classes and variables in components; add route opt-outs to both `isGameRoute()` and the inline initializer in `src/app/layout.tsx` if needed.
 
-The global reduced-motion rules stop nonessential animation and smooth scrolling. Liquid Glass also disables its specular motion and uses opaque surface fallbacks when reduced transparency is requested or `backdrop-filter` is unavailable. See `DESIGN.md` for the full reusable architecture contract and `UI_ANIMATION_GUIDELINES.md` for motion behavior, timing, interaction, and accessibility rules.
+The global reduced-motion rules stop nonessential animation and smooth scrolling. Liquid Glass also disables its specular motion and uses opaque surface fallbacks when reduced transparency is requested or `backdrop-filter` is unavailable. See `DESIGN.md` for the full reusable architecture contract, `UI_UX_REFERENCE.md` for practical interface vocabulary and review guidance, and `UI_ANIMATION_GUIDELINES.md` for motion behavior, timing, interaction, and accessibility rules.
 
 ---
 

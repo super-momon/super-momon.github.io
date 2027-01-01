@@ -9,7 +9,7 @@ import { useReducedMotion } from "motion/react";
  * prefers reduced motion.
  */
 export function useSkipParallax() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {

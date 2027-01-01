@@ -1,224 +1,319 @@
 ---
 name: super-momon Portfolio & Quiz Hub
-description: Full Stack Developer portfolio and interactive CS quiz application
+description: A responsive portfolio and interactive game interface with switchable Classic and Liquid Glass designs
 colors:
-  primary: "#08ca5f"
-  primary-hover: "#23d873"
-  primary-contrast: "#052e16"
-  neutral-bg: "#0a0a0f"
-  surface: "#111827"
-  border: "#273449"
-  foreground: "#f1f5f9"
-  muted: "#9aa8bd"
-  warning: "#fbbf24"
-  overlay: "#0a0a0f"
-  light-primary: "#067a3a"
-  light-primary-hover: "#05602e"
-  light-primary-contrast: "#ffffff"
+  action-light: "#067a3a"
+  action-hover-light: "#05602e"
+  action-contrast-light: "#ffffff"
+  action-dark: "#08ca5f"
+  action-hover-dark: "#23d873"
+  action-contrast-dark: "#052e16"
+  classic-background-light: "#ffffff"
+  classic-foreground-light: "#0f172a"
+  classic-surface-light: "#f6f8fa"
+  classic-border-light: "#d5dbe2"
+  classic-muted-light: "#4b5563"
+  classic-background-dark: "#0a0a0f"
+  classic-foreground-dark: "#f1f5f9"
+  classic-surface-dark: "#111827"
+  classic-border-dark: "#273449"
+  classic-muted-dark: "#9aa8bd"
+  liquid-background-light: "#edf3f8"
+  liquid-foreground-light: "#17243d"
+  liquid-surface-light: "#f7fafc"
+  liquid-border-light: "rgba(92, 128, 164, 0.22)"
+  liquid-muted-light: "#60748c"
+  liquid-background-dark: "#080f1c"
+  liquid-foreground-dark: "#edf5fb"
+  liquid-surface-dark: "#141f32"
+  liquid-border-dark: "rgba(180, 210, 238, 0.16)"
+  liquid-muted-dark: "#a9bada"
+  warning-light: "#b45309"
+  warning-dark: "#fbbf24"
   status-easy: "#166534"
   status-medium: "#854d0e"
   status-hard: "#9a3412"
   status-extra-hard: "#b91c1c"
   status-info: "#6d28d9"
   status-info-strong: "#5b21b6"
-  status-success-strong: "#15803d"
-  status-danger-strong: "#b91c1c"
+  status-success: "#15803d"
+  status-danger: "#b91c1c"
   status-easy-dark: "#4ade80"
   status-medium-dark: "#fbbf24"
   status-hard-dark: "#fb923c"
   status-extra-hard-dark: "#f87171"
   status-info-dark: "#c4b5fd"
   status-info-strong-dark: "#7c3aed"
+  status-success-dark: "#08ca5f"
+  status-danger-dark: "#ef4444"
 typography:
   display:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5vw, 4rem)"
+    fontSize: "clamp(2.75rem, 7vw, 5rem)"
     fontWeight: 700
-    lineHeight: 1.1
-  caption:
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
+  headline:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1.4
+    fontSize: "clamp(1.5rem, 3vw, 2.25rem)"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  label:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0.01em"
+  mono:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 500
     lineHeight: 1.5
 rounded:
-  sm: "6px"
-  md: "12px"
-  lg: "24px"
-spacing:
   sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  pill: "9999px"
+spacing:
+  xs: "8px"
+  sm: "12px"
   md: "16px"
-  lg: "32px"
+  lg: "24px"
+  xl: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-contrast}"
+    backgroundColor: "{colors.action-light}"
+    textColor: "{colors.action-contrast-light}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
-    padding: "12px 24px"
+    padding: "12px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.action-hover-light}"
+    textColor: "{colors.action-contrast-light}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
+  button-primary-dark:
+    backgroundColor: "{colors.action-dark}"
+    textColor: "{colors.action-contrast-dark}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
+  button-secondary:
+    backgroundColor: "{colors.liquid-surface-light}"
+    textColor: "{colors.liquid-foreground-light}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
 ---
 
 # Design System: super-momon Portfolio & Quiz Hub
 
 ## Overview
 
-**Creative North Star: "Cyber-Engineered Arcade"**
+The interface is one semantic design system with two implemented visual treatments. The portfolio defaults to **Liquid Glass**: cool pearl and ink-navy surfaces, restrained optical depth, cyan-blue atmosphere, and emerald actions. **Classic** is the solid, high-contrast alternative and the required visual treatment for `/games` and every `/games/*` route.
 
-A high-performance, dark-mode-first developer workspace combined with an immersive gaming aesthetic. Built around vibrant emerald/neon green accents set against ultra-deep obsidian space (`#0a0a0f`) and glassmorphic elevated surfaces (`#111827`). Crisp typography, high contrast, and dynamic micro-animations reflect engineering precision.
+Design and theme are independent. `data-design="classic|liquid-glass"` selects the visual treatment, while `html.dark` selects the light or dark theme. Eligible routes default to Liquid Glass in light theme; a visitor may independently switch design and theme. Game routes always resolve to Classic while retaining their own light/dark behavior.
+
+The system is experience-led on the portfolio and task-led in the games. Portfolio composition can use depth, atmosphere, and authored motion around the work, but the primary action and actual content remain more prominent than decoration. Game controls prioritize readable state, stable geometry, and immediate feedback.
 
 **Key Characteristics:**
-- Dark mode glassmorphic UI with vibrant emerald green (`#08ca5f`) key actions
-- High-contrast typography powered by Geist sans & Geist mono
-- Tactical borders (`#273449`) and subtle glow effects
-- Responsive, gaming-inspired layouts with interactive feedback
 
-## Motion
-
-Motion must explain feedback, state, continuity, or spatial relationships without delaying interaction. Follow [UI_ANIMATION_GUIDELINES.md](UI_ANIMATION_GUIDELINES.md) for timing, easing, press feedback, popover origins, touch behavior, staggering, performance, and reduced-motion implementation.
+- Two registry-driven designs share one component markup model.
+- Emerald identifies action, selection, and keyboard focus; semantic status colors identify outcomes and difficulty.
+- Geist Sans carries the interface; Geist Mono is reserved for technical values where alignment helps.
+- Rounded surfaces, clear borders, and 44px interaction targets provide a consistent touch and desktop vocabulary.
+- Motion communicates state or spatial continuity and is reduced when the visitor requests it.
 
 ## Colors
 
-The palette pairs deep dark backgrounds with crisp neon emerald highlights for a tech-focused, tactile feel.
+Emerald is the only interaction accent. Surface, border, foreground, and atmosphere colors change by design and theme, while action meaning remains stable.
 
 ### Primary
-- **Emerald Pulse** (`#08ca5f`): Used for key call-to-actions, score indicators, active states, and focus rings.
-- **Primary contrast** (`#052e16`): Dark foreground on the bright dark-theme accent; it provides 6.83:1 contrast.
-- **Light theme accent** (`#067a3a`): Paired with white action text for 5.45:1 contrast; hover uses `#05602e`.
+
+- **Emerald action** (`action-light` / `action-dark`): Primary actions, active selections, important links, focus rings, progress, and the strongest current state.
+- **Contrast-safe action text** (`action-contrast-light` / `action-contrast-dark`): Text and icons placed on filled emerald controls. Never replace it with neutral foreground text.
+- **Hover emerald** (`action-hover-light` / `action-hover-dark`): A slight darkening in light theme and brightening in dark theme for pointer feedback without changing semantic meaning.
 
 ### Neutral
-- **Obsidian Deep** (`#0a0a0f`): Core background color.
-- **Surface Elevation** (`#111827`): Cards, modal containers, and elevated surfaces.
-- **Slate Border** (`#273449`): Crisp structural divider and card border line.
-- **Foreground Text** (`#f1f5f9`): Primary high-contrast reading text.
-- **Muted Slate** (`#9aa8bd`): Secondary text, subtitles, and metadata labels.
-- Light surfaces use `#f6f8fa`, borders use `#d5dbe2`, and muted text uses `#4b5563`.
-- Quiz difficulty and feedback labels use semantic status colors with separate light- and dark-theme values; these indicate state and never replace the emerald action accent. Light-theme statuses use darker foregrounds, while dark-theme values remain vivid against elevated surfaces.
+
+- **Classic light and dark surfaces** (`classic-*-light` / `classic-*-dark`): White or obsidian foundations with solid, bounded slate surfaces. This is the simpler, more predictable treatment used by game routes.
+- **Liquid Glass light and dark surfaces** (`liquid-*-light` / `liquid-*-dark`): Cool pearl or ink-navy foundations with blue-toned glass, softened contrast, and bounded translucent layers.
+- **Muted hierarchy** (`classic-muted-*` / `liquid-muted-*`): Supporting copy, timestamps, metadata, and inactive navigation. It must not be used when the text carries the primary task or action.
+- **Semantic status** (`status-*` and `warning-*`): Difficulty, information, success, warning, and danger states with separate light and dark variants. Status colors supplement text and icons; they do not replace the emerald action system.
 
 ### Named Rules
-**The Single-Accent Anchor.** The emerald accent is reserved for interactive affordances, key scores, and active selections.
+
+**The Semantic Accent Rule.** Emerald means "actionable or selected." Decorative atmosphere may use blue, cyan, neutral gradients, or glass, but it must never become a second action accent.
+
+**The Contrast by Theme Rule.** Each design defines complete light and dark values. Do not reuse a light-theme foreground or accent on a dark surface.
 
 ## Typography
 
-**Display Font:** Geist Sans (fallback: system-ui, sans-serif)
-**Mono Font:** Geist Mono (fallback: ui-monospace, monospace)
+**Display and Body Font:** Geist Sans (fallback: `ui-sans-serif, system-ui, sans-serif`)
+
+**Technical Font:** Geist Mono (fallback: `ui-monospace, monospace`)
+
+Geist gives the portfolio a direct, contemporary voice without competing with the work. Mono is functional, not decorative: use it for timers, scores, code-like values, and numeric data whose alignment or technical meaning benefits from fixed-width characters.
 
 ### Hierarchy
-- **Display** (700, clamp(2rem, 5vw, 4rem), 1.1): Hero titles and category headers.
-- **Headline** (600, 1.5rem, 1.25): Card headings, section titles.
-- **Body** (400, 1rem, 1.5): Standard reading prose and question prompts.
-- **Label** (500, 0.875rem, tracking-wide, uppercase): Badges, mode tags, timer displays.
-- **Caption** (500, 0.75rem, 1.4): Dense secondary metadata only; interactive text and core labels use the label size or larger.
+
+- **Display** (`typography.display`): Hero names and singular focal headlines. Use balanced wrapping and one display-scale message per view.
+- **Headline** (`typography.headline`): Section titles, major card headings, and clear task titles.
+- **Body** (`typography.body`): Long-form portfolio copy, project descriptions, questions, and form guidance.
+- **Label** (`typography.label`): Buttons, navigation, compact headings, metadata labels, badges, and controls. Labels remain readable at mobile sizes.
+- **Mono** (`typography.mono`): Technical values, timers, scores, counters, and code-adjacent diagnostics.
+
+### Named Rules
+
+**The Purposeful Mono Rule.** Do not mix mono into ordinary sentences or use it to imply technical credibility without a data-alignment benefit.
+
+**The Specific Headline Rule.** Labels should name the section, task, result, or decision. Prefer "Choose a Quiz Category" over "Choose Category" and "Colony Defense Field Report" over "Results."
 
 ## Layout
 
-12-column fluid grid system on desktop, collapsing smoothly to single-column flex/grid containers on mobile. Spatial rhythm relies on an 8px base unit with generous breathing room (gap-4, gap-6, gap-8).
+Layout uses an 8px-derived rhythm, fluid single-column behavior on mobile, and responsive multi-column grids on larger screens. Common content wrappers range from `max-w-5xl` for compact navigation and focus to `max-w-7xl` for full portfolio sections. The desktop portfolio commonly uses a 12-column grid; dense tools and game states keep controls grouped around their primary object instead of filling a generic column count.
+
+The hero is a full-viewport first section with a generous 1.2:0.8 content split on wide screens and a single-column stack on mobile. Portfolio sections keep related items close and separate independent content groups with `gap-6` to `gap-8`. Cards use internal padding around 20-32px, increasing with their visual weight.
+
+Navigation remains fixed and compact. The desktop navbar is centered at 1024px maximum width; mobile navigation becomes a bounded disclosure below it. Dialogs and popovers preserve the viewport gutters and never depend on fixed page width. Touch targets are at least 44px, including visually smaller icon artwork.
+
+**The Group with Space Rule.** Use spacing and alignment before adding another border or nested container. Add a new surface only when it establishes a real grouping, elevation level, or interaction region.
 
 ## Elevation & Depth
 
-Surfaces are dark, semi-transparent glassmorphic panels (`bg-surface/80 backdrop-blur-md`) separated by fine 1px borders (`border-border`). Shadows are subtle ambient glows used primarily for hover and active selection states.
+Depth is a design capability, not a universal effect.
+
+### Classic
+
+Classic uses solid or nearly solid surfaces, one-pixel semantic borders, and restrained ambient shadows. The navbar receives the strongest standing shadow; cards and controls are flatter. Hover depth is subtle and never introduces shimmer or moving light.
+
+### Liquid Glass
+
+Liquid Glass uses bounded optical layers:
+
+- Functional surfaces use 12-20px backdrop blur when supported.
+- A single fine border, soft top-edge highlight, and restrained offset shadow establish separation.
+- `design-surface` carries section and card grouping.
+- `design-elevated-control` carries controls and compact panels.
+- `design-navbar` and `design-dialog` carry the highest functional layers.
+- `design-ambient` applies blue-cyan atmosphere only where a section benefits from a spatial field.
+- Primary actions may use the `liquid-glass-action` optical edge, but their fill remains near-solid so interaction contrast is not sacrificed.
+
+Glass must not hide the content behind it. Layering is strongest on navigation and dialogs, moderate on controls, and lightest on reading surfaces. Hover changes border strength and depth; it does not add glare, shimmer, or a traveling light source.
+
+### Fallbacks
+
+Opaque light and dark surfaces replace translucent values when `prefers-reduced-transparency: reduce` is active. Backdrop filters are removed in that mode. Browsers without backdrop-filter support retain the base tinted or opaque surface. `prefers-reduced-motion: reduce` removes ornamental loops, spatial transitions, and shimmer-like effects while preserving state changes through color, text, icons, and borders.
+
+**The Readability over Material Rule.** A design effect is invalid if it weakens text contrast, focus visibility, selected state, or interaction recognition.
 
 ## Shapes
 
-Card radii default to `rounded-xl` (12px) to `rounded-2xl` (16px), with pill badges (`rounded-full`) for active tags and status indicators.
+The interface uses softly rounded geometry rather than sharp dashboard corners:
+
+- **Compact controls** use 8px radii.
+- **Buttons, inputs, chips, and nested controls** use 12px radii.
+- **Cards and standard panels** use 16px radii.
+- **Dialogs, nav shells, and large focal cards** may use 24px radii.
+- **Badges, status pills, and hero actions** may use full pills.
+
+Nested radius should respond to padding: inner radius equals outer radius minus the available inset whenever both boundaries are visible. Do not add arbitrary radii between the established 8/12/16/24px steps.
+
+Borders are one pixel and use the active design's semantic border token. Accent borders indicate focus, selection, or a meaningful hover response; they are not the default outline for every panel.
 
 ## Components
 
+Shared markup uses semantic Tailwind color utilities and the `design-*` CSS contract. Component code must not branch on a design ID to reproduce the same element with different markup. A future design changes scoped variables and semantic class behavior, not application structure.
+
 ### Buttons
-- **Shape:** Rounded 12px or full pill.
-- **Primary:** Background `#08ca5f`, text `#052e16`, font weight 600. In light mode use `#067a3a` with white text. Hover uses the theme-specific contrast-safe color.
-- **Ghost / Outline:** Background transparent, border `#1e293b`, hover border `#08ca5f`.
 
-### Floating Actions
-- **Placement:** Lower-right on the portfolio, offset with viewport and mobile safe-area spacing.
-- **Hierarchy:** Use a single compact pill at a lower stacking level than navigation and dialogs; do not cover primary content or add a second competing accent.
-- **Feedback:** Keep the control footprint stable while showing loading, saving, completed, and error states. On an unrecorded visit, attach a concise invitation to the control and keep it visible until the visitor activates the button. Dynamic counts use tabular numerals, state changes use text and icons, and errors remain visible until the visitor retries.
-- **Accessibility:** Preserve a 44px minimum target, visible focus ring, explicit accessible label, live status announcements, and reduced-motion/reduced-transparency behavior.
+Buttons are tactile, compact, and action-oriented.
 
-### Cards
-- **Background:** `#111827` with optional backdrop blur.
-- **Border:** 1px `#1e293b`, transitions to `#08ca5f` on active/focus.
+- **Shape:** 12px for standard actions, full pill for hero-scale or status-adjacent actions.
+- **Primary:** Filled emerald with the matching theme-specific contrast foreground. `liquid-glass-action` may add an optical highlight in Liquid Glass.
+- **Secondary:** Bounded surface fill, semantic border, and neutral text. It is quieter than the primary action.
+- **States:** Hover changes fill, border, or depth within 120-300ms. Press feedback may scale to `0.97-0.98`; focus always uses a visible emerald ring and offset.
+- **Touch:** Preserve a 44px minimum target even when the visible icon or label is smaller.
+- **Async:** Keep the control footprint stable, show an immediate loading label or icon, disable unsafe repetition, and surface errors as real states.
+
+### Cards and Section Surfaces
+
+Cards are grouped content, not decoration.
+
+- **Contract:** `design-surface`.
+- **Padding:** Usually 20-24px; primary focal cards may use 28-32px.
+- **Border:** One-pixel semantic border.
+- **Depth:** Classic uses a restrained solid/tinted surface. Liquid Glass uses bounded translucent depth with a reading-safe fallback.
+- **Motion:** Hover may lift only a few pixels and should change depth with scale when it does. Avoid perpetual card movement.
+
+### Elevated Controls and Controls
+
+Compact navigation actions, appearance controls, status controls, and selectors use `design-elevated-control`. They share 12px radii, semantic fills, visible focus rings, and 44px targets. Switch controls expose state through position plus an accessible label, not color alone.
+
+### Navigation
+
+The navbar is centered, fixed near the viewport top, and visually separated from content with its `design-navbar` surface. Desktop links use a quiet active tint; mobile links expand into a compact `design-dialog` region. Popovers open from the trigger's origin, remain aligned to it, and close by pointer outside, Escape, or navigation.
+
+The appearance control contains independent design and theme switches on eligible routes. The design switch is hidden on game routes. Navigation, menus, and dialogs use `aria-current`, `aria-expanded`, `aria-haspopup`, `aria-controls`, and focus restoration where applicable.
+
+### Dialogs and Popovers
+
+Dialogs and menu panels use `design-dialog`, 24px radii, bounded width, and viewport-safe maximum height. They preserve the visitor's place, give focus to meaningful controls, remain keyboard-dismissible, and never trap essential status behind hover. Liquid Glass dialogs use the strongest optical separation; Classic dialogs use a solid elevated panel.
+
+### Floating Visitor Action
+
+The portfolio visitor action remains in the lower-right safe area below navigation and dialog stacking levels. It is a single compact action with a stable width, tabular count, explicit loading/error/completion copy, a live status announcement, and a 44px minimum target. It does not add a competing floating action or decorative color.
+
+### Portfolio First-Load Transition
+
+The portfolio homepage shows a restrained brand welcome transition on every visit and refresh. It uses the existing logo mark and owner name on the active design and theme surface, a truthful "Loading portfolio" label, and a bounded indeterminate emerald line rather than a percentage or invented loading stages. It waits for page readiness with a 2.5-second minimum reveal, exits within the 300-500ms authored-motion budget, isolates the underlying page from focus, and has a five-second non-blocking failsafe. Reduced motion bypasses the transition.
+
+### Game Interfaces
+
+Game routes always resolve through `isGameRoute()` to Classic. The design toggle and design persistence path are disabled there; the independent theme axis is not forced by design routing, although a particular full-screen game may hide the shared navbar and its toggle. Timers, objectives, scores, options, current threat, cost, and completion feedback stay readable without color alone. Frequent state updates should not be animated merely because a number changed.
+
+### Motion
+
+Use the timings and implementation rules in `UI_ANIMATION_GUIDELINES.md`. Routine feedback lasts roughly 120-300ms, press feedback 80-150ms, and authored focal movement no longer than 300-500ms. Use transform and opacity for movement, preserve layout slots, make popovers origin-aware, and avoid repeated or queued keyboard animation. A first-load transition must never become artificial latency. `MotionConfig` and project CSS both honor reduced-motion preferences.
+
+### Design Registry and Routing
+
+`src/lib/designSystem.ts` owns `DESIGN_IDS`, `DesignId`, `DESIGN_REGISTRY`, `DEFAULT_DESIGN`, persistence keys, and `isGameRoute()`. `DesignProvider` writes `html[data-design]`; the inline initializer in `src/app/layout.tsx` resolves the same state before hydration.
+
+For non-game routes, precedence is:
+
+1. A valid `?design=<id>` URL value.
+2. A valid `design-preference` local-storage value.
+3. `DEFAULT_DESIGN` (`liquid-glass`).
+
+Selecting a design updates the DOM attribute and local storage. To keep navigation stable, the selector does not add URL state; if the current URL supplied a design override, selection removes only that parameter with a synchronous history replacement while preserving the pathname, hash, other query parameters, and history state. `/games` and `/games/*` override all of the above with `classic`. Any future route exclusion must update both the centralized route check and the pre-hydration initializer.
+
+Each registered design must define complete light and dark variables and the shared `design-surface`, `design-elevated-control`, `design-navbar`, `design-dialog`, and `design-ambient` contracts. Tailwind owns layout and composition; design CSS owns design meaning.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `#08ca5f` consistently as the sole interactive accent color.
-- **Do** maintain contrast-safe foregrounds in both light and dark themes.
+
+- **Do** use `src/lib/designSystem.ts`, `DesignProvider`, semantic Tailwind colors, and shared `design-*` classes as the source of truth.
+- **Do** preserve a real light and dark variant for every registered design.
+- **Do** keep one primary action visually dominant and place it near the information or result it completes.
+- **Do** show loading, success, error, disabled, selected, and completed states with text, icon, border, or position as well as color.
+- **Do** test portfolio routes in both Classic and Liquid Glass, and test all game routes in forced Classic, at desktop and mobile widths.
+- **Do** preserve reduced-motion and reduced-transparency behavior for any new surface effect.
+- **Do** use tabular numerals for changing timers, scores, counters, leaderboards, and other aligned values.
 
 ### Don't:
-- **Don't** use low-contrast text against either theme's background.
-- **Don't** introduce arbitrary un-themed accent colors.
 
-## Reusable Design Architecture
-
-### Liquid Glass visual contract
-
-The Liquid Glass design uses a mobile-app inspired frosted surface language:
-
-- Light mode uses cool pearl backgrounds, soft sky-blue glass, pale cyan ambient light, and clear navy text.
-- Dark mode uses a deeper ink-navy base (`#080f1c`), softened blue-navy surfaces, and ice-blue highlights for a floating optical-lens effect.
-- Functional glass is used for navigation, menus, dialogs, elevated controls, section cards, and primary accent actions. Underlying content remains readable because each layer uses a translucent but bounded surface.
-- Section cards use the `design-surface` contract; selected tab navigation uses a distinct high-opacity control state, especially in dark mode, so the selected surface stays separated from the parent card; primary accent actions use the `liquid-glass-action` contract with a near-solid fill and only the optical highlight kept translucent.
-- Surface treatments use 12-20px backdrop blur on supported screens, a fine 1px border, one soft top-edge highlight, and restrained offset depth.
-- Cards retain the documented 12-16px radius scale. The navbar uses a pill or 20px mobile radius, and the dialog family keeps the 24px radius scale.
-- Emerald remains the action accent. Blue and cyan are atmospheric and structural, so they do not introduce competing action colors.
-- Hover states use only a subtle border and soft depth change; they do not introduce glare, shimmer, or moving light effects.
-- Mobile uses the lower 12px blur tier, avoids fixed atmospheric backgrounds, and keeps all touch targets and text at the existing responsive spacing.
-- Reduced transparency replaces glass variables with solid cream/navy surfaces. Reduced motion removes transition movement.
-
-The reusable design switch is implemented with a central registry and design-specific CSS, while keeping components on semantic contracts so they do not need design-name branches.
-
-### Registry and contract
-
-- The design registry is `src/lib/designSystem.ts`.
-- `DESIGN_IDS`, `DesignId`, `DESIGN_REGISTRY`, `DEFAULT_DESIGN`, `DESIGN_STORAGE_KEY`, and `DESIGN_URL_PARAM` define the supported design list, labels/descriptions, fallback, persistence key (`design-preference`), and URL parameter (`design`).
-- `DESIGN_REGISTRY` is the display metadata contract. `isDesignId()` is the runtime allowlist; update it whenever `DESIGN_IDS` gains a design.
-- `src/components/DesignProvider.tsx` owns the active design state and writes `html[data-design="<id>"]`. That attribute is the CSS selector contract for every design.
-
-### Dedicated CSS and semantic classes
-
-- Design CSS lives in `src/styles/designs/classic.css` and `src/styles/designs/liquid-glass.css`.
-- Both files are imported by `src/app/globals.css`.
-- Each design must cover its own light and dark values and style these shared semantic classes:
-  - `design-surface`
-  - `design-elevated-control`
-  - `design-navbar`
-  - `design-dialog`
-  - `design-ambient`
-- Designs should provide the shared color and elevation variables used by components, including `--color-background`, `--color-foreground`, `--color-surface`, `--color-border`, `--color-accent`, `--color-accent-hover`, `--color-accent-contrast`, `--color-muted`, `--color-warning`, `--color-overlay`, `--color-highlight-01`, and the semantic status tokens. Component markup should use these classes and variables rather than branching on a design ID.
-
-### Tailwind and design CSS responsibilities
-
-- Tailwind is responsible for layout, spacing, typography, responsive behavior, state utilities, and composition. Semantic Tailwind colors such as `bg-surface`, `text-accent`, and `border-border` resolve from CSS variables.
-- Design CSS is responsible for what the selected design *means*: `html[data-design]`-scoped palettes, glass or solid surface treatment, shadows, borders, ambient effects, and design-only fallbacks.
-- Tailwind utilities such as `.dark:` are theme behavior, not design behavior. Keep `html.dark` handling independent from `html[data-design="..."]` handling.
-
-### Persistence and URL precedence
-
-For non-game routes, precedence is:
-
-1. `/games` and `/games/*` resolve to `classic`
-2. A valid `?design=<id>` URL parameter
-3. the `design-preference` local-storage value
-4. `DEFAULT_DESIGN`
-
-Selecting a design updates the `data-design` attribute, local storage, and the `design` URL parameter. Invalid URL values are ignored. The head initializer in `src/app/layout.tsx` mirrors this resolution during pre-hydration to avoid a flash of the wrong design; `DesignProvider` keeps the attribute and preferences synchronized after navigation.
-
-### Game route exclusion
-
-`isGameRoute()` currently excludes `/games` and every `/games/*` route. Those routes always receive `classic`, the design toggle is hidden, and setting a design through context is ignored there. Route opt-outs must update the centralized `isGameRoute()` check and the matching pre-hydration game-route check in `src/app/layout.tsx` together.
-
-### Adding a future design
-
-1. Add the ID to `DESIGN_IDS`, `DesignId`, `DESIGN_REGISTRY`, and `isDesignId()` in `src/lib/designSystem.ts`.
-2. Add `src/styles/designs/<design-id>.css` with `html[data-design="<design-id>"]` rules for both `:not(.dark)`/light and `.dark`, including the semantic variables and required `design-*` classes.
-3. Import the new CSS file from `src/app/globals.css`; preserve it after Tailwind and the existing design imports.
-4. Update shared components only as needed to satisfy the semantic contract; do not add design-specific markup branches. Extend the semantic contract deliberately if a component truly needs a new design capability.
-5. If the design must not apply to a route, add that route to `isGameRoute()` and update the matching inline initializer in `src/app/layout.tsx`.
-
-### Light/dark independence and fallbacks
-
-The design and light/dark theme are independent axes: the design provider changes `html[data-design]`, while `next-themes` changes `html.dark`. Every design should define a complete light and dark variant without leaking the current theme into design-specific component code.
-
-The global reduced-motion rule disables looping animations and restores normal scroll behavior. The Liquid Glass design additionally removes specular pseudo-elements and transitions under `prefers-reduced-motion: reduce`. When `prefers-reduced-transparency: reduce` is set, it replaces translucent glass tokens with opaque light/dark fallbacks and disables `backdrop-filter`. If `backdrop-filter` is unsupported, the design's base opaque/tinted values remain the fallback. Future designs should provide equivalent reduced-motion and reduced-transparency fallbacks for their own effects.
+- **Don't** impose one Creative North Star or metaphor across both implemented designs; document the actual shared contracts and the evidence-backed differences instead.
+- **Don't** branch component markup on a design name when variables and semantic classes can express the difference.
+- **Don't** let glass, glow, gradients, noise, or ambient color reduce foreground contrast or obscure control boundaries.
+- **Don't** introduce blue, cyan, purple, amber, or red as competing interaction accents. Reserve blue/cyan for atmosphere and semantic colors for status.
+- **Don't** animate routine timer ticks, live counters, rapid selections, or frequent data refreshes without useful state meaning.
+- **Don't** place a design toggle on a game route or allow game-route persistence to overwrite the portfolio design preference.
