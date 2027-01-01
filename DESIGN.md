@@ -271,13 +271,17 @@ Dialogs and menu panels use `design-dialog`, 24px radii, bounded width, and view
 
 The portfolio visitor action remains in the lower-right safe area below navigation and dialog stacking levels. It is a single compact action with a stable width, tabular count, explicit loading/error/completion copy, a live status announcement, and a 44px minimum target. It does not add a competing floating action or decorative color.
 
+### Portfolio First-Load Transition
+
+The portfolio homepage shows a restrained brand welcome transition on every visit and refresh. It uses the existing logo mark and owner name on the active design and theme surface, a truthful "Loading portfolio" label, and a bounded indeterminate emerald line rather than a percentage or invented loading stages. It waits for page readiness with a 2.5-second minimum reveal, exits within the 300-500ms authored-motion budget, isolates the underlying page from focus, and has a five-second non-blocking failsafe. Reduced motion bypasses the transition.
+
 ### Game Interfaces
 
 Game routes always resolve through `isGameRoute()` to Classic. The design toggle and design persistence path are disabled there; the independent theme axis is not forced by design routing, although a particular full-screen game may hide the shared navbar and its toggle. Timers, objectives, scores, options, current threat, cost, and completion feedback stay readable without color alone. Frequent state updates should not be animated merely because a number changed.
 
 ### Motion
 
-Use the timings and implementation rules in `UI_ANIMATION_GUIDELINES.md`. Routine feedback lasts roughly 120-300ms, press feedback 80-150ms, and authored focal movement no longer than 300-500ms. Use transform and opacity for movement, preserve layout slots, make popovers origin-aware, and avoid repeated or queued keyboard animation. `MotionConfig` and project CSS both honor reduced-motion preferences.
+Use the timings and implementation rules in `UI_ANIMATION_GUIDELINES.md`. Routine feedback lasts roughly 120-300ms, press feedback 80-150ms, and authored focal movement no longer than 300-500ms. Use transform and opacity for movement, preserve layout slots, make popovers origin-aware, and avoid repeated or queued keyboard animation. A first-load transition must never become artificial latency. `MotionConfig` and project CSS both honor reduced-motion preferences.
 
 ### Design Registry and Routing
 

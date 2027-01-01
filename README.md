@@ -13,6 +13,7 @@ The site has two main components:
 ### 1. Modern Developer Portfolio
 Designed with premium dark-themed aesthetics, glassmorphism, subtle micro-animations, and fluid responsive layouts:
 - **Hero & Landing**: Impressive background typography, character-by-character animations, and a real-time availability indicator.
+- **Welcome Transition**: A theme-aware brand loader shown on every portfolio visit and refresh, using the existing mark, owner name, truthful status, and reduced-motion-safe exit.
 - **Interactive About Me**: Grayscale-to-color visual transitions, brief stats (years of experience, technology index), and expertise highlights.
 - **Experience Timeline**: A tabbed interactive timeline of professional history at **Talleco.com Inc. / JobTarget PH**, detailing progression from Junior to Mid-level and Full Stack Software Developer.
 - **Interactive Projects Showcase**: Custom cards with interactive mouse-spotlight effects spotlighting key full-stack client-facing/internal projects and their technical tag clouds.

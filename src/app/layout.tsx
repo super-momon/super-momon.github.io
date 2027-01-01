@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import PortfolioLoader from "@/components/PortfolioLoader";
 import { DesignProvider } from "@/components/DesignProvider";
 import {
   SITE_OWNER,
@@ -132,6 +133,25 @@ export default function RootLayout({
           }}
         />
         <script
+          id="portfolio-loader-initializer"
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+  var path = window.location.pathname;
+  var isPortfolioHome = path === "/" || path === "/index.html";
+  if (!isPortfolioHome) return;
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  document.documentElement.setAttribute("data-portfolio-loader", "show");
+  document.documentElement.setAttribute(
+    "data-portfolio-loader-started-at",
+    String(window.performance.now()),
+  );
+})();`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -204,6 +224,7 @@ export default function RootLayout({
               <Navbar />
               {children}
               <Footer />
+              <PortfolioLoader />
             </MotionConfig>
           </DesignProvider>
         </ThemeProvider>
