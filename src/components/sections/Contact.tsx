@@ -5,8 +5,7 @@ import { EMAIL, GITHUB_URL, GITHUB_USERNAME, LINKEDIN_URL, LINKEDIN_USERNAME } f
 import SectionHeader from "@/components/common/SectionHeader";
 import { useEffect, useRef, useState } from "react";
 import { handleTabListKeyDown } from "@/lib/accessibility";
-import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import { useSkipParallax } from "@/hooks/useSkipParallax";
+import { motion, AnimatePresence } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
@@ -16,6 +15,7 @@ import {
   faCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import SectionParallax from "@/components/common/SectionParallax";
 
 const contactMethods = [
   {
@@ -52,15 +52,6 @@ export default function Contact() {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
   const copyResetTimeoutRef = useRef<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const skipParallax = useSkipParallax();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, 50]);
 
   useEffect(() => {
     return () => {
@@ -95,16 +86,20 @@ export default function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-28 px-6 bg-surface overflow-hidden"
+      className="portfolio-section relative py-28 px-6 bg-surface overflow-hidden"
     >
-      {/* Ambient orbs */}
-      <motion.div
-        style={skipParallax ? undefined : { y: orb1Y }}
-        className="absolute top-1/4 left-[5%] w-48 h-48 md:w-96 md:h-96 rounded-full bg-accent/6 blur-xl md:blur-3xl pointer-events-none will-change-transform"
-      />
-      <motion.div
-        style={skipParallax ? undefined : { y: orb2Y }}
-        className="absolute bottom-1/4 right-[5%] w-48 h-48 md:w-96 md:h-96 rounded-full bg-accent/6 blur-xl md:blur-3xl pointer-events-none will-change-transform"
+      <SectionParallax
+        targetRef={sectionRef}
+        first={{
+          className:
+            "absolute top-1/4 left-[5%] w-48 h-48 md:w-96 md:h-96 rounded-full bg-accent/6 blur-xl md:blur-3xl pointer-events-none",
+          y: [0, -50],
+        }}
+        second={{
+          className:
+            "absolute bottom-1/4 right-[5%] w-48 h-48 md:w-96 md:h-96 rounded-full bg-accent/6 blur-xl md:blur-3xl pointer-events-none",
+          y: [0, 50],
+        }}
       />
 
       {/* Grain texture */}
@@ -242,9 +237,9 @@ export default function Contact() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeMethodId}
-                  initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="design-surface p-6 md:p-8 rounded-2xl border border-border/80 dark:border-border/50 bg-surface/95 dark:bg-surface/40 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/35 h-full flex flex-col justify-between"
                 >
@@ -266,7 +261,6 @@ export default function Contact() {
                       {active.id === "email" && (
                         <div className="flex items-center gap-2">
                           <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                           </span>
                           <span className="text-xs font-bold uppercase tracking-wide text-foreground/80">

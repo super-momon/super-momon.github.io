@@ -26,6 +26,7 @@ import {
   LINKEDIN_URL,
 } from "@/lib/constants";
 import "./globals.css";
+import "./portfolio-performance.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

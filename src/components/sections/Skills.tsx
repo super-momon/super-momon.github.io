@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
-import { useSkipParallax } from "@/hooks/useSkipParallax";
+import { motion } from "motion/react";
+import { useRef } from "react";
 import SectionHeader from "@/components/common/SectionHeader";
+import SectionParallax from "@/components/common/SectionParallax";
 
 const skillCategories = [
   {
@@ -56,76 +56,47 @@ const skillCategories = [
   },
 ];
 
-function SkillPill({ skill, index }: { skill: { name: string; icon: string }; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-
+function SkillPill({ skill }: { skill: { name: string; icon: string } }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        transition: {
-          duration: 0.35,
-          delay: index * 0.03,
-          ease: [0.22, 1, 0.36, 1],
-        },
-      }}
-      viewport={{ once: true, margin: "-20px" }}
-      whileHover={{ scale: 1.03, y: -2 }}
-      transition={{ type: "spring", stiffness: 320, damping: 22 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
+    <div
       className="relative flex items-center gap-2.5 px-3.5 py-2 rounded-xl
-                 bg-background/80 dark:bg-background/50 backdrop-blur-md
-                 border border-border/70 cursor-default select-none shadow-xs shadow-black/5"
-      style={{
-        borderColor: isHovered ? "var(--color-accent)" : undefined,
-        transition: "all 0.3s ease",
-      }}
+                 bg-background/80 dark:bg-background/50 border border-border/70
+                 cursor-default select-none shadow-xs shadow-black/5"
     >
       <i
-        className={skill.icon}
+        className={`${skill.icon} text-lg`}
         style={{
-          fontSize: "1.2rem",
           lineHeight: 1,
-          filter: isHovered ? "drop-shadow(0 0 5px var(--color-accent))" : "none",
-          transition: "filter 0.2s ease",
         }}
       />
       <span className="text-xs font-semibold text-foreground whitespace-nowrap">
         {skill.name}
       </span>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
-  const skipParallax = useSkipParallax();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, 70]);
 
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="relative py-28 px-6 bg-surface overflow-hidden"
+      className="portfolio-section relative py-28 px-6 bg-surface overflow-hidden"
     >
-      {/* Ambient background orbs */}
-      <motion.div
-        style={skipParallax ? undefined : { y: orb1Y }}
-        className="absolute top-[5%] left-[8%] w-72 h-72 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
-      />
-      <motion.div
-        style={skipParallax ? undefined : { y: orb2Y }}
-        className="absolute bottom-[5%] right-[8%] w-72 h-72 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
+      <SectionParallax
+        targetRef={sectionRef}
+        first={{
+          className:
+            "absolute top-[5%] left-[8%] w-72 h-72 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, -70],
+        }}
+        second={{
+          className:
+            "absolute bottom-[5%] right-[8%] w-72 h-72 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, 70],
+        }}
       />
 
       {/* Grain texture */}
@@ -165,8 +136,8 @@ export default function Skills() {
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {category.items.map((item, itemIdx) => (
-                    <SkillPill key={item.name} skill={item} index={itemIdx} />
+                  {category.items.map((item) => (
+                    <SkillPill key={item.name} skill={item} />
                   ))}
                 </div>
               </div>

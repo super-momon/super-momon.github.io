@@ -1,12 +1,12 @@
 "use client";
 
-import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef, useState } from "react";
-import { useSkipParallax } from "@/hooks/useSkipParallax";
 import { trackEvent } from "@/lib/analytics";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faIndustry, faBriefcase, faCalendarAlt } from "@fortawesome/free-solid-svg-icons";
 import SectionHeader from "@/components/common/SectionHeader";
+import SectionParallax from "@/components/common/SectionParallax";
 
 interface ExperienceItem {
   role: string;
@@ -80,30 +80,25 @@ export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   const [showFullHistory, setShowFullHistory] = useState(false);
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
-  const skipParallax = useSkipParallax();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <section
       id="experience"
       ref={sectionRef}
-      className="relative py-28 px-6 bg-surface overflow-hidden"
+      className="portfolio-section relative py-28 px-6 bg-surface overflow-hidden"
     >
-      {/* Ambient orbs */}
-      <motion.div
-        style={skipParallax ? undefined : { y: orb1Y }}
-        className="absolute top-1/4 right-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
-      />
-      <motion.div
-        style={skipParallax ? undefined : { y: orb2Y }}
-        className="absolute bottom-1/4 left-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none will-change-transform"
+      <SectionParallax
+        targetRef={sectionRef}
+        first={{
+          className:
+            "absolute top-1/4 right-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, -60],
+        }}
+        second={{
+          className:
+            "absolute bottom-1/4 left-[5%] w-80 h-80 rounded-full bg-accent/6 blur-3xl pointer-events-none",
+          y: [0, 60],
+        }}
       />
 
       {/* Grain texture */}
@@ -168,7 +163,7 @@ export default function Experience() {
                         </h3>
                         {exp.current && (
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-accent shadow-xs">
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                             Current Role
                           </span>
                         )}

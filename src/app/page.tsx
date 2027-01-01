@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <ClientPageWrapper>
-      <main>
+      <main className="portfolio-page">
         <Hero />
         <About />
         <Experience />

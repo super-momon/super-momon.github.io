@@ -201,7 +201,7 @@ export default function PortfolioVisitorCta() {
       {showVisitorPrompt && (
         <div
           id="portfolio-visitor-prompt"
-          className="relative max-w-52 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--color-foreground)] shadow-lg shadow-black/15 sm:max-w-72 sm:px-4 sm:py-3 sm:text-sm"
+          className="relative hidden max-w-52 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--color-foreground)] shadow-lg shadow-black/15 sm:block sm:max-w-72 sm:px-4 sm:py-3 sm:text-sm"
         >
           Thanks for stopping by. Let me know you visited by tapping <strong>I was here</strong>.
           <span
@@ -214,7 +214,7 @@ export default function PortfolioVisitorCta() {
       {showResumeDownloadPrompt && (
         <div
           id="portfolio-visitor-resume-prompt"
-          className="relative max-w-52 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--color-foreground)] shadow-lg shadow-black/15 sm:max-w-72 sm:px-4 sm:py-3 sm:text-sm"
+          className="relative hidden max-w-52 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--color-foreground)] shadow-lg shadow-black/15 sm:block sm:max-w-72 sm:px-4 sm:py-3 sm:text-sm"
         >
           You&apos;ve downloaded my resume. I&apos;ll count you as a visitor.
           <span

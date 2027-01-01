@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { useRef, useState } from "react";
-import { useSkipParallax } from "@/hooks/useSkipParallax";
 import { handleTabListKeyDown } from "@/lib/accessibility";
 import { trackEvent } from "@/lib/analytics";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -19,6 +18,7 @@ import {
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
 import SectionHeader from "@/components/common/SectionHeader";
+import SectionParallax from "@/components/common/SectionParallax";
 
 interface InfoCardProps {
   icon: IconDefinition;
@@ -77,15 +77,6 @@ function ExpertiseCard({ icon, title, description, index }: ExpertiseCardProps) 
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const skipParallax = useSkipParallax();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   const [activeTab, setActiveTab] = useState<"bio" | "expertise" | "insights">("bio");
 
@@ -135,15 +126,20 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-28 px-6 bg-background overflow-hidden"
+      className="portfolio-section relative py-28 px-6 bg-background overflow-hidden"
     >
-      <motion.div
-        style={skipParallax ? undefined : { y: orb1Y }}
-        className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-foreground/5 blur-3xl pointer-events-none opacity-40 will-change-transform"
-      />
-      <motion.div
-        style={skipParallax ? undefined : { y: orb2Y }}
-        className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-foreground/5 blur-3xl pointer-events-none opacity-30 will-change-transform"
+      <SectionParallax
+        targetRef={sectionRef}
+        first={{
+          className:
+            "absolute top-0 left-1/4 w-96 h-96 rounded-full bg-foreground/5 blur-3xl pointer-events-none opacity-40",
+          y: [0, 50],
+        }}
+        second={{
+          className:
+            "absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-foreground/5 blur-3xl pointer-events-none opacity-30",
+          y: [0, -30],
+        }}
       />
 
       {/* Grain texture */}
@@ -353,7 +349,7 @@ export default function About() {
                             <motion.div
                               key={stat.label}
                               whileHover={{ y: -2, transition: { type: "spring", stiffness: 300, damping: 22 } }}
-                              className="p-5 rounded-2xl bg-surface/90 md:bg-surface/30 md:backdrop-blur-xs border border-border/40 text-center will-change-transform flex flex-col justify-center min-h-[100px]"
+                              className="p-5 rounded-2xl bg-surface/90 md:bg-surface/30 md:backdrop-blur-xs border border-border/40 text-center flex flex-col justify-center min-h-[100px]"
                             >
                               <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
                               <div className="text-xs font-semibold uppercase tracking-widest text-foreground/75">{stat.label}</div>

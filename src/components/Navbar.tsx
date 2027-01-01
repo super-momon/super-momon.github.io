@@ -41,7 +41,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [mobileGameOpen, setMobileGameOpen] = useState(false);
@@ -49,29 +48,37 @@ export default function Navbar() {
 
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const gameTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
 
   // ─── Scroll direction & backdrop handling ──────────────────────────────────
   useEffect(() => {
     let ticking = false;
+    let frame = 0;
     const handleScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
-          setScrolled(currentScrollY > 20);
+          const nextScrolled = currentScrollY > 20;
+          setScrolled((current) => current === nextScrolled ? current : nextScrolled);
           const scrollableHeight =
             document.documentElement.scrollHeight - window.innerHeight;
-          setScrollProgress(
-            scrollableHeight > 0
-              ? Math.min(100, Math.max(0, (currentScrollY / scrollableHeight) * 100))
-              : 0
-          );
+          const progress = scrollableHeight > 0
+            ? Math.min(1, Math.max(0, currentScrollY / scrollableHeight))
+            : 0;
+          if (scrollProgressRef.current) {
+            scrollProgressRef.current.style.transform = `scaleX(${progress})`;
+          }
           ticking = false;
         });
         ticking = true;
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // ─── Scrollspy for active section highlighting ──────────────────────────────
@@ -79,27 +86,23 @@ export default function Navbar() {
     if (pathname !== "/") return;
 
     const sectionIds = ["hero", "about", "experience", "projects", "skills", "education", "contact"];
-
-    const handleScrollSpy = () => {
-      const scrollPosition = window.scrollY + 140; // 140px header offset threshold
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
-        const section = document.getElementById(id);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPosition >= top) {
-            const activeHref = id === "hero" ? "/" : `/#${id}`;
-            setActiveSection(activeHref);
-            break;
-          }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.id;
+          setActiveSection(id === "hero" ? "/" : `/#${id}`);
         }
-      }
-    };
+      },
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
 
-    handleScrollSpy();
-    window.addEventListener("scroll", handleScrollSpy, { passive: true });
-    return () => window.removeEventListener("scroll", handleScrollSpy);
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+
+    return () => observer.disconnect();
   }, [pathname]);
 
   // ─── Escape key menu dismiss ────────────────────────────────────────────────
@@ -152,8 +155,9 @@ export default function Navbar() {
           className="absolute inset-x-0 bottom-0 h-px overflow-hidden bg-[var(--color-accent-contrast)]/20"
         >
           <div
-            className="h-full origin-left bg-[var(--color-accent-contrast)]/90 transition-[width] duration-100 ease-out"
-            style={{ width: `${scrollProgress}%` }}
+            ref={scrollProgressRef}
+            className="h-full origin-left bg-[var(--color-accent-contrast)]/90 transition-transform duration-100 ease-out"
+            style={{ transform: "scaleX(0)", width: "100%" }}
           />
         </div>
       </div>
